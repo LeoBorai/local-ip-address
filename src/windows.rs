@@ -25,9 +25,10 @@ use windows_sys::Win32::{
         FormatMessageW, FORMAT_MESSAGE_ALLOCATE_BUFFER, FORMAT_MESSAGE_FROM_SYSTEM,
     },
 };
-use windows_sys::core::BOOL;
 
 use crate::error::Error;
+
+type BOOL = i32;
 
 /// Retrieves the local ip addresses for this system.
 pub(crate) fn list_local_ip_addresses(family: ADDRESS_FAMILY) -> Result<Vec<IpAddr>, Error> {
