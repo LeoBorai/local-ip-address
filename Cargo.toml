@@ -20,7 +20,7 @@ libc = "0.2"
 neli = "0.7.4"
 
 [target.'cfg(windows)'.dependencies.windows-sys]
-version = "0.61.2"
+version = "0.101"
 features = [
     "Win32_Foundation",
     "Win32_Networking_WinSock",
