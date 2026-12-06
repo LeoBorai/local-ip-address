@@ -22,9 +22,8 @@ freebsd_instance:
 
 # Set up environment variables
 env:
-  # The minimum supported Rust version (MSRV)
-  # https://github.com/foresterre/cargo-msrv
-  TOOLCHAIN: 1.86.0
+  # Minimum version supporting the MSRV-aware dependency resolver
+  TOOLCHAIN: "1.84"
 
 # Define set up procedure by downloading Rustup (to consume later)
 setup_common: &SETUP
