@@ -28,7 +28,8 @@ use windows_sys::Win32::{
 
 use crate::error::Error;
 
-type Bool = i32;
+#[allow(clippy::upper_case_acronyms)]
+type BOOL = i32;
 
 /// Retrieves the local ip addresses for this system.
 pub(crate) fn list_local_ip_addresses(family: ADDRESS_FAMILY) -> Result<Vec<IpAddr>, Error> {
@@ -148,7 +149,7 @@ pub fn list_afinet_netifas() -> Result<Vec<(String, IpAddr)>, Error> {
 /// The [GetIpForwardTable][GetIpForwardTable] function retrieves the IPv4 routing table.
 ///
 /// [GetIpForwardTable]: https://docs.microsoft.com/en-us/windows/win32/api/iphlpapi/nf-iphlpapi-getipforwardtable
-fn get_ip_forward_table(order: Bool) -> Result<ReadonlyResource<MIB_IPFORWARDTABLE>, WIN32_ERROR> {
+fn get_ip_forward_table(order: BOOL) -> Result<ReadonlyResource<MIB_IPFORWARDTABLE>, WIN32_ERROR> {
     // The minimum size of a routing table.
     const INITIAL_BUFFER_SIZE: u32 = mem::size_of::<MIB_IPFORWARDTABLE>() as u32;
 
